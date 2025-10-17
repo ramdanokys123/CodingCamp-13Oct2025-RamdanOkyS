@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>To-Do List | Mini Project Tailwind</title>
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 min-h-screen flex items-start justify-center p-6">
+  <main class="w-full max-w-3xl">
+    <header class="mb-6">
+      <h1 class="text-3xl font-semibold text-slate-800">📋 To-Do List</h1>
+      <p class="text-sm text-slate-600">
+        Buat, filter, dan hapus tugas. Semua tersimpan otomatis di localStorage.
+      </p>
+    </header>
+
+    <!-- Form Input -->
+    <section class="bg-white p-6 rounded-2xl shadow-md mb-6">
+      <form id="todo-form" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium text-slate-700">Tugas</label>
+          <input id="todo-input" type="text" placeholder="Contoh: Belajar TailwindCSS"
+            class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2
+                   focus:outline-none focus:ring-2 focus:ring-sky-400" />
+          <p id="todo-error" class="text-xs text-red-500 mt-1 hidden">Masukkan deskripsi tugas.</p>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700">Tanggal</label>
+          <input id="todo-date" type="date"
+            class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2
+                   focus:outline-none focus:ring-2 focus:ring-sky-400" />
+          <p id="date-error" class="text-xs text-red-500 mt-1 hidden">Pilih tanggal tugas.</p>
+        </div>
+
+        <div class="md:col-span-3 flex gap-2">
+          <button type="submit"
+            class="ml-auto px-4 py-2 bg-sky-600 text-white rounded-lg shadow hover:bg-sky-700">
+            Tambahkan
+          </button>
+          <button id="clear-all" type="button"
+            class="px-4 py-2 bg-rose-500 text-white rounded-lg shadow hover:bg-rose-600">
+            Hapus Semua
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Filter & Total -->
+    <section class="mb-4 flex flex-wrap items-center gap-3">
+      <div class="flex items-center gap-2">
+        <label class="text-sm text-slate-700">Filter:</label>
+        <select id="filter" class="rounded-lg border border-slate-200 px-3 py-2">
+          <option value="all">Semua</option>
+          <option value="today">Hari ini</option>
+          <option value="upcoming">Akan datang</option>
+          <option value="completed">Selesai</option>
+        </select>
+      </div>
+      <div class="ml-auto text-sm text-slate-600">
+        Total: <span id="total-count">0</span>
+      </div>
+    </section>
+
+    <!-- Daftar Tugas -->
+    <section id="list" class="space-y-3"></section>
+
+    <footer class="mt-8 text-xs text-slate-500">
+      Struktur folder: <code>/css/style.css</code> dan <code>/js/app.js</code>.  
+      Simpan proyek ini di Github dan aktifkan Github Pages.
+    </footer>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

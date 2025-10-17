@@ -1,0 +1,13 @@
+/* Sedikit styling tambahan di luar Tailwind */
+.todo-desc {
+  max-width: 56ch;
+}
+
+button {
+  transition: all 150ms ease-in-out;
+}
+
+.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
